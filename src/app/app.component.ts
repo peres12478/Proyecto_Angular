@@ -15,18 +15,19 @@
 
 import { Component, signal } from '@angular/core';
 import { SaludoComponent } from './saludo/saludo.component';
-
+import { FormsModule } from '@angular/forms';
+import { ListaComponent } from './lista/lista.component';
 @Component({
   selector: 'app-root',                  // <app-root> en index.html
   standalone: true,                       // Componente independiente (Angular moderno)
-  imports: [SaludoComponent],             // Aquí se importan otros componentes que usa la plantilla
+  imports: [SaludoComponent , FormsModule , ListaComponent ],             // Aquí se importan otros componentes que usa la plantilla
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 
 export class AppComponent {
   // -------- DATOS (estado del componente) --------
-
+  lenguajes = ['python' , 'C#', 'c++' , 'java']
   // Con "signal" Angular sabe CUÁNDO cambia el dato y actualiza la vista.
   // Piensa en un signal como una variable "reactiva".
   contador = signal(0);
@@ -35,7 +36,8 @@ export class AppComponent {
   info = 'Hola, este es tu primer proyecto Angular.';
   titulo = '🌱 Mi primera app Angular'
   // -------- MÉTODOS (comportamiento) --------
-  
+  colorSaludo = '#2f739b';
+  colortitulo = '#1a1c1e';
   cambiarTitulo() {
     this.info = '¡El título ha cambiado! Has hecho clic a las ' + new Date().toLocaleTimeString();
     this.cambios.update(i => i + 1);
