@@ -1,18 +1,55 @@
 main {
-      max-width: 700px;
-      margin: 40px auto;
-      padding: 20px;
-      background: white;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      text-align: center;
-    }
-    button {
-      padding: 8px 16px;
-      background: #2e3032;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      margin: 10px;
-    }
-    button:hover { background: #1565c0; }
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 30px 24px;
+  text-align: center;
+}
+.imagen {
+  display: block;
+  font-size: 42px;
+  line-height: 1.2;
+}
+h1 {
+  font-size: 27px;
+  margin: 12px 0 8px;
+  color: #22364c;
+  overflow-wrap: anywhere;
+}
+p {
+  margin: 8px 0 14px;
+}
+input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #9cabb9;
+  border-radius: 4px;
+  background: white;
+  color: #333;
+  font: inherit;
+}
+.acciones {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+button {
+  padding: 8px 16px;
+  background: #3e75ad;
+  color: white;
+  border: 1px solid #3e75ad;
+  border-radius: 4px;
+}
+button:hover { background: #315f8e; }
+.secundario {
+  background: white;
+  color: #333;
+  border-color: #aab8c7;
+}
+.secundario:hover { background: #edf2f7; }
+.secreto {
+  font-size: 13px;
+  color: #526579;
+  margin: 10px 0 0;
+}

@@ -1,18 +1,31 @@
 section {
-      margin-top: 20px;
-      padding: 15px;
-      background: var(--fondo-saludo);
-      border-radius: 8px;
-    }
-    button {
-      padding: 6px 14px;
-      background: #43a047;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      margin: 12px;
-    }
-    button:hover { background: #2e7d32; }
-    h2{
-        color: var(--titulo);
-    }
+  margin-top: 20px;
+  padding: 15px;
+  background: var(--fondo-saludo);
+  border: 1px solid #bfcedc;
+  border-radius: 6px;
+}
+h2 {
+  color: var(--titulo);
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+p {
+  margin: 8px 0;
+  font-size: 17px;
+}
+button {
+  padding: 7px 14px;
+  background: #3e75ad;
+  color: white;
+  border: 1px solid #3e75ad;
+  border-radius: 4px;
+  margin: 4px;
+}
+button:hover { background: #315f8e; }
+.secundario {
+  background: white;
+  color: #333;
+  border-color: #aab8c7;
+}
+.secundario:hover { background: #edf2f7; }

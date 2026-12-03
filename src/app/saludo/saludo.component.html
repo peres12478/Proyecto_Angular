@@ -1,9 +1,9 @@
 <!-- Recibimos "contador" del padre y lo mostramos -->
     <section>
-      <h2>👋 Componente Saludo</h2>
-      <p>El contador vale: <strong>{{ contador }}</strong></p>
+      <h2>Componente Saludo</h2>
+      <p>Contador: <strong>{{ contador }}</strong></p>
       
       <!-- Al hacer clic emitimos un evento al componente padre -->
-      <button (click)="sumar()">+1</button>
-      <button (click) ="reset()">resetear</button>
+      <button (click)="sumar()">Aumentar</button>
+      <button class="secundario" (click) ="reset()">Reiniciar</button>
     </section>

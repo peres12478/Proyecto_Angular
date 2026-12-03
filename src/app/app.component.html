@@ -1,28 +1,27 @@
 <!-- La vista (HTML) del componente raíz -->
     <main>
-      @if(cambios() >= 10){
-        <h1>{{titulo}}</h1>
-        
-      }@else{
-        <h1>{{titulo}}</h1>
-        <h2>{{cambios()}}</h2>
-        <h4>Si llegas a 10 te cuento un secreto</h4>
-      }
-      
+      <span class="imagen" role="img" aria-label="Computador">💻</span>
+      <h1>{{titulo}}</h1>
+
       <!-- Interpolación: {{ }} muestra el valor de la variable "titulo" -->
       <p>{{ info }}</p>
 
-      <!-- Event binding: (click) llama al método "cambiarTitulo()" cuando se hace clic -->
-      <button (click)="cambiarTitulo()">Cambiar título</button>
-      <button (click) = "resetear()">resetear</button>
-      @if(cambios() >= 10){
-        <input
+      <input
         type="text"
         [(ngModel)] = "titulo"
         placeholder="Escribe un titulo"
-        >
+        aria-label="Escribe un título"
+      >
+
+      <!-- Event binding: (click) llama al método "cambiarTitulo()" cuando se hace clic -->
+      <div class="acciones">
+        <button (click)="cambiarTitulo()">Cambiar título</button>
+        <button class="secundario" (click) = "resetear()">Reiniciar título</button>
+      </div>
+      @if(cambios() < 10){
+        <p class="secreto">Cambios: {{cambios()}}. Si llegas a 10 te cuento un secreto</p>
       }
-      
+
       <!-- Property binding: [contador] le pasa el valor al componente hijo -->
       <!-- Event binding: (incrementar) recibe el evento que emite el hijo -->
       <app-saludo
