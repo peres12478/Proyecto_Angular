@@ -23,20 +23,37 @@ import { SaludoComponent } from './saludo/saludo.component';
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
+
 export class AppComponent {
   // -------- DATOS (estado del componente) --------
 
   // Con "signal" Angular sabe CUÁNDO cambia el dato y actualiza la vista.
   // Piensa en un signal como una variable "reactiva".
   contador = signal(0);
-
-  titulo = 'Hola, este es tu primer proyecto Angular.';
-
+  
+  cambios = signal<number>(0);
+  info = 'Hola, este es tu primer proyecto Angular.';
+  titulo = '🌱 Mi primera app Angular'
   // -------- MÉTODOS (comportamiento) --------
-
+  
   cambiarTitulo() {
-    this.titulo = '¡El título ha cambiado! Has hecho clic a las ' + new Date().toLocaleTimeString();
+    this.info = '¡El título ha cambiado! Has hecho clic a las ' + new Date().toLocaleTimeString();
+    this.cambios.update(i => i + 1);
+    
+    this.titulo = 'Felicidades viste que me cambie ahora presiona el boton , me has cambiado ';
+    if(this.cambios() >= 10 && this.cambios() < 30){
+      this.titulo = 'En serio sigues presionandome que sorpresa';
+    }else if(this.cambios() >= 30 && this.cambios() < 50){
+      this.titulo = 'No tienes nada mas que hacer sabes que ya no me voy a cambiar mas';
+    }else if(this.cambios() >= 50){
+      this.titulo = 'Enserio ya no mas' ;
+    }
   }
+  resetear(){
+    this.cambios.set(0);
+    this.titulo = '🌱 Mi primera app Angular' ;
+  }
+  
 
   // Se ejecuta cuando el componente hijo (<app-saludo>) emite el evento "incrementar"
   contadorActualizado(nuevoValor: number) {

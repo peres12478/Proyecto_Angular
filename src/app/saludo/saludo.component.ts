@@ -27,4 +27,8 @@ export class SaludoComponent {
     // Cuando emitimos, el padre recibe el nuevo valor y decide qué hacer.
     this.incrementar.emit(this.contador + 1);
   }
+  reset() {
+    // Cuando emitimos, el padre recibe el nuevo valor y decide qué hacer.
+    this.incrementar.emit(0);
+  }
 }
