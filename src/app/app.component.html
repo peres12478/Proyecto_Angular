@@ -1,0 +1,22 @@
+<!-- La vista (HTML) del componente raíz -->
+    <main>
+      <h1>🌱 Mi primera app Angular</h1>
+
+      <!-- Interpolación: {{ }} muestra el valor de la variable "titulo" -->
+      <p>{{ titulo }}</p>
+
+      <!-- Event binding: (click) llama al método "cambiarTitulo()" cuando se hace clic -->
+      <button (click)="cambiarTitulo()">Cambiar título</button>
+
+      <!-- Property binding: [contador] le pasa el valor al componente hijo -->
+      <!-- Event binding: (incrementar) recibe el evento que emite el hijo -->
+      <app-saludo
+        [contador]="contador()"
+        (incrementar)="contadorActualizado($event)">
+      </app-saludo>
+
+      <!-- Directiva *ngIf: muestra el bloque solo si la condición es verdadera -->
+      @if (contador() >= 3) {
+        <p>🎉 ¡Has hecho clic 3 veces o más!</p>
+      }
+    </main>

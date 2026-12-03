@@ -1,0 +1,14 @@
+section {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e3f2fd;
+      border-radius: 8px;
+    }
+    button {
+      padding: 6px 14px;
+      background: #43a047;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+    button:hover { background: #2e7d32; }
