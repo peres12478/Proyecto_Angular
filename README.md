@@ -1,4 +1,4 @@
-# 📘 Proyecto Base Angular — Guía para principiantes
+# Venus — Proyecto Angular
 
 ## 1. ¿Qué es Angular?
 
@@ -256,3 +256,25 @@ SaludoComponent         ◄── selector: 'app-saludo'
 - 🧪 Ejemplos pequeños: https://angular.dev/examples
 
 ---
+
+
+## Venus: personalización del fondo desde el componente padre
+
+El selector superior permite escoger entre cuatro fondos mediante círculos de color azul, violeta, verde y dorado, sin nombres visibles ni menú desplegable. El círculo activo tiene un borde luminoso. No requiere imágenes, dependencias ni servicios adicionales.
+
+- `src/app/app.component.ts`: el arreglo `fondos` contiene los colores de los botones, etiquetas accesibles y valores CSS. La variable `fondoSeleccionado` contiene el fondo activo. `colorSaludo` y `colortitulo` siguen controlando el estilo del hijo.
+- `src/app/app.component.html`: `(click)="fondoSeleccionado = fondo.estilo"` actualiza la variable del padre, y `[style.--fondo-pagina]="fondoSeleccionado"` pasa su valor a una propiedad CSS local del contenedor.
+- `src/app/app.component.css`: `background: var(--fondo-pagina, #080d1c)` aplica el fondo elegido.
+
+El fondo cambia inmediatamente al elegir una opción; no se guarda al recargar. El contador, los eventos del hijo, el título editable y la lista mantienen su lógica original.
+
+### Ejecutar
+
+Desde la carpeta del proyecto, con una versión de Node.js compatible con Angular 17 (por ejemplo, Node.js 20):
+
+```bash
+npm ci
+npm start
+```
+
+Abrir `http://localhost:4200`.

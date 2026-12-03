@@ -36,8 +36,35 @@ export class AppComponent {
   info = 'Hola, este es tu primer proyecto Angular.';
   titulo = 'Mi primera app Angular'
   // -------- MÉTODOS (comportamiento) --------
-  colorSaludo = '#f9fbfd';
-  colortitulo = '#33465b';
+  colorSaludo = 'rgba(18, 30, 53, 0.92)';
+  colortitulo = '#eaf2ff';
+
+  // Cada opción contiene un color visible, una etiqueta accesible y el fondo CSS.
+  // Para personalizar los cuatro fondos, basta con editar estos valores.
+  fondos = [
+    {
+      etiqueta: 'Azul',
+      color: '#527bd1',
+      estilo: 'radial-gradient(ellipse at 78% 12%, #243d73 0%, transparent 48%), linear-gradient(155deg, #101b35, #070d1b 72%)'
+    },
+    {
+      etiqueta: 'Violeta',
+      color: '#a574d2',
+      estilo: 'radial-gradient(ellipse at 20% 15%, #4d286c 0%, transparent 52%), linear-gradient(150deg, #221630, #0b1024 75%)'
+    },
+    {
+      etiqueta: 'Verde',
+      color: '#40b7a6',
+      estilo: 'radial-gradient(ellipse at 80% 20%, #145f59 0%, transparent 50%), linear-gradient(155deg, #102d38, #07121e 74%)'
+    },
+    {
+      etiqueta: 'Dorado',
+      color: '#d4a451',
+      estilo: 'radial-gradient(ellipse at 72% 12%, #72502b 0%, transparent 48%), linear-gradient(155deg, #302317, #0b1020 75%)'
+    }
+  ];
+  // Al pulsar un color se actualiza esta variable; el HTML la conecta al CSS.
+  fondoSeleccionado = this.fondos[0].estilo;
   cambiarTitulo() {
     this.info = '¡El título ha cambiado! Has hecho clic a las ' + new Date().toLocaleTimeString();
     this.cambios.update(i => i + 1);

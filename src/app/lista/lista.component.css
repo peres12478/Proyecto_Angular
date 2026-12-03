@@ -1,14 +1,13 @@
-h3 {
-  text-align: left;
-  color: #22364c;
-  font-size: 17px;
-  margin: 20px 0 8px;
+section {
+  margin-top: 16px;
+  padding: 24px 26px;
+  background: #121e35eb;
+  border: 1px solid #55739d60;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #02071436;
 }
-ul {
-  text-align: left;
-  padding-left: 22px;
-  margin: 0;
-}
-li::marker {
-  color: #3e75ad;
-}
+h3 { color: #eaf2ff; font-size: 20px; margin: 8px 0 14px; }
+ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; margin: 0; }
+li { display: flex; align-items: center; gap: 10px; padding: 11px 13px; background: #0b1529; border: 1px solid #55739d60; border-radius: 8px; color: #d4e4fb; overflow-wrap: anywhere; }
+.punto { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #8cb8fa; box-shadow: 0 0 8px #8cb8fa88; }
+@media (max-width: 520px) { section { padding: 20px; } }

@@ -1,9 +1,12 @@
 <!-- Recibimos "contador" del padre y lo mostramos -->
     <section>
       <h2>Componente Saludo</h2>
-      <p>Contador: <strong>{{ contador }}</strong></p>
+      <h3>Quieres molestar a titulo toca el boton de cambiar titulo mas de 30 veces , no le digas que fue yo</h3>
+      <p class="lectura"><span>Contador:</span> <strong>{{ contador }}</strong></p>
       
       <!-- Al hacer clic emitimos un evento al componente padre -->
-      <button (click)="sumar()">Aumentar</button>
-      <button class="secundario" (click) ="reset()">Reiniciar</button>
+      <div class="acciones">
+        <button (click)="sumar()">Aumentar</button>
+        <button class="secundario" (click) ="reset()">Reiniciar</button>
+      </div>
     </section>

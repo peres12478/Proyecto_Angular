@@ -1,55 +1,130 @@
-main {
-  max-width: 480px;
-  margin: 0 auto;
-  padding: 30px 24px;
-  text-align: center;
-}
-.imagen {
+:host {
   display: block;
-  font-size: 42px;
-  line-height: 1.2;
 }
-h1 {
-  font-size: 27px;
-  margin: 12px 0 8px;
-  color: #22364c;
-  overflow-wrap: anywhere;
+
+/* El padre recibe --fondo-pagina desde app.component.ts. */
+.universo {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  background: var(--fondo-pagina, #080d1c);
+  color: #eaf2ff;
 }
-p {
-  margin: 8px 0 14px;
+
+/* Estrellas pequeñas, sin imágenes externas ni animaciones pesadas. */
+.universo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .30;
+  background-image:
+    radial-gradient(circle, #d5e7ff 1px, transparent 1.5px),
+    radial-gradient(circle, #91b9ef .7px, transparent 1.2px),
+    radial-gradient(circle, #fff .6px, transparent 1px);
+  background-size: 167px 137px, 229px 191px, 113px 173px;
+  background-position: 23px 12px, 67px 49px, 9px 73px;
+}
+
+.barra-superior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px clamp(18px, 5vw, 64px);
+  border-bottom: 1px solid #aac5ed24;
+  background: #080e1db3;
+}
+.marca { display: flex; align-items: center; gap: 13px; }
+.marca strong { display: block; font-size: 19px; letter-spacing: .04em; }
+.simbolo-venus {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, #fff0d0, #d5b784 34%, #887454 70%, #352e29);
+}
+.simbolo-venus { width: 26px; height: 26px; }
+.selector-fondo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.selector-fondo .color-fondo {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  padding: 0;
+  border: 2px solid #ffffff38;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.selector-fondo .color-fondo:hover {
+  transform: translateY(-2px);
+  border-color: #ffffffb3;
+}
+.selector-fondo .color-fondo.activo {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px #0b1529, 0 0 0 5px #c6dbf7;
 }
 input {
-  width: 100%;
-  padding: 9px 12px;
-  border: 1px solid #9cabb9;
-  border-radius: 4px;
-  background: white;
-  color: #333;
   font: inherit;
+  color: #eaf2ff;
+  border: 1px solid #6784ae80;
+  border-radius: 8px;
+  background: #0b1529;
+  padding: 10px 12px;
 }
-.acciones {
-  margin-top: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+input:focus-visible, button:focus-visible {
+  outline: 2px solid #a8d2ff;
+  outline-offset: 3px;
 }
+
+main {
+  width: min(100%, 700px);
+  margin: 0 auto;
+  padding: 44px 20px 36px;
+  flex: 1;
+}
+h1 { font-size: clamp(23px, 4vw, 30px); line-height: 1.25; margin: 10px 0; overflow-wrap: anywhere; }
+.imagen { display: block; font-size: 30px; line-height: 1.2; }
+.tarjeta {
+  padding: 26px;
+  border: 1px solid #55739d60;
+  border-radius: 16px;
+  background: #121e35eb;
+  box-shadow: 0 8px 28px #02071436;
+}
+.tarjeta p { color: #b9cbe4; margin: 8px 0 18px; overflow-wrap: anywhere; }
+input { width: 100%; }
+input::placeholder { color: #94a8c6; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 button {
-  padding: 8px 16px;
-  background: #3e75ad;
-  color: white;
-  border: 1px solid #3e75ad;
-  border-radius: 4px;
+  padding: 10px 17px;
+  border: 1px solid #8cb8fa;
+  border-radius: 8px;
+  background: #8cb8fa;
+  color: #0a1b37;
+  font-weight: 600;
+  transition: background .15s, border-color .15s;
 }
-button:hover { background: #315f8e; }
-.secundario {
-  background: white;
-  color: #333;
-  border-color: #aab8c7;
-}
-.secundario:hover { background: #edf2f7; }
-.secreto {
-  font-size: 13px;
-  color: #526579;
-  margin: 10px 0 0;
+button:hover { background: #b2d3ff; border-color: #b2d3ff; }
+.secundario { background: transparent; color: #d3e4ff; border-color: #6583af; }
+.secundario:hover { background: #22395a; border-color: #9ab9e8; }
+.tarjeta .secreto { font-size: 12px; margin: 16px 0 0; color: #9eb5d4; }
+.logro { color: #c5e0ff; background: #173657c9; padding: 10px 14px; border-radius: 8px; font-size: 13px; }
+
+@media (max-width: 520px) {
+  .barra-superior { flex-wrap: wrap; gap: 14px; }
+  .selector-fondo { gap: 9px; margin-left: auto; }
+  main { padding: 32px 16px; }
+  .tarjeta { padding: 20px; }
+  .acciones button { flex: 1 1 auto; }
 }

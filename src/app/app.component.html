@@ -1,5 +1,27 @@
-<!-- La vista (HTML) del componente raíz -->
-    <main>
+<!-- El valor del fondo viene de una variable del TypeScript del padre. -->
+<div class="universo" [style.--fondo-pagina]="fondoSeleccionado">
+  <header class="barra-superior">
+    <div class="marca">
+      <span class="simbolo-venus" aria-hidden="true"></span>
+      <strong>Venus</strong>
+    </div>
+
+    <!-- Los botones cambian el fondo desde la variable del componente padre. -->
+    <div class="selector-fondo" role="group" aria-label="Seleccionar fondo">
+      @for (fondo of fondos; track fondo.estilo) {
+        <button type="button"
+                class="color-fondo"
+                [style.background]="fondo.color"
+                [class.activo]="fondoSeleccionado === fondo.estilo"
+                [attr.aria-label]="fondo.etiqueta"
+                [attr.aria-pressed]="fondoSeleccionado === fondo.estilo"
+                (click)="fondoSeleccionado = fondo.estilo"></button>
+      }
+    </div>
+  </header>
+
+  <main>
+    <section class="tarjeta">
       <span class="imagen" role="img" aria-label="Computador">💻</span>
       <h1>{{titulo}}</h1>
 
@@ -22,6 +44,8 @@
         <p class="secreto">Cambios: {{cambios()}}. Si llegas a 10 te cuento un secreto</p>
       }
 
+    </section>
+
       <!-- Property binding: [contador] le pasa el valor al componente hijo -->
       <!-- Event binding: (incrementar) recibe el evento que emite el hijo -->
       <app-saludo
@@ -33,9 +57,10 @@
 
       <!-- Directiva *ngIf: muestra el bloque solo si la condición es verdadera -->
       @if (contador() >= 3) {
-        <p>🎉 ¡Has hecho clic 3 veces o más!</p>
+        <p class="logro">🎉 ¡Has hecho clic 3 veces o más!</p>
       }
       <app-lista
         [lista] = 'lenguajes' 
       ></app-lista>
-    </main>
+  </main>
+</div>
