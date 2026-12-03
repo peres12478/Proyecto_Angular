@@ -34,9 +34,9 @@ export class AppComponent {
   
   cambios = signal<number>(0);
   info = 'Hola, este es tu primer proyecto Angular.';
-  titulo = '🌱 Mi primera app Angular'
+  titulo = '🪐 Mi primera app Angular'
   // -------- MÉTODOS (comportamiento) --------
-  colorSaludo = '#2f739b';
+  colorSaludo = '#328c62';
   colortitulo = '#1a1c1e';
   cambiarTitulo() {
     this.info = '¡El título ha cambiado! Has hecho clic a las ' + new Date().toLocaleTimeString();
@@ -44,7 +44,7 @@ export class AppComponent {
     
     this.titulo = 'Felicidades viste que me cambie ahora presiona el boton , me has cambiado ';
     if(this.cambios() >= 10 && this.cambios() < 30){
-      this.titulo = 'En serio sigues presionandome que sorpresa';
+      this.titulo = 'Ahora me puedes modificar !';
     }else if(this.cambios() >= 30 && this.cambios() < 50){
       this.titulo = 'No tienes nada mas que hacer sabes que ya no me voy a cambiar mas';
     }else if(this.cambios() >= 50){
@@ -53,7 +53,7 @@ export class AppComponent {
   }
   resetear(){
     this.cambios.set(0);
-    this.titulo = '🌱 Mi primera app Angular' ;
+    this.titulo = '🪐 Mi primera app Angular' ;
   }
   
 
