@@ -38,3 +38,40 @@ button:focus-visible { outline: 2px solid #a8d2ff; outline-offset: 3px; }
   section { padding: 20px; }
   button { flex: 1 1 auto; }
 }
+
+/* Una moneda breve por cada incremento; no modifica el contador. */
+.valor-contador { position: relative; display: inline-flex; align-items: center; }
+.moneda {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 23px;
+  height: 23px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffdc85;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff0ac, #d99a38 65%, #a3661e);
+  color: #80501b;
+  box-shadow: 0 0 10px #ffcc5a60, inset 0 0 0 2px #ae762e80;
+  font-size: 13px;
+  line-height: 1;
+  pointer-events: none;
+  animation: saltar-moneda .65s ease-out both;
+}
+@keyframes saltar-moneda {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.55); }
+  15% { opacity: 1; }
+  50% { opacity: 1; transform: translate(-50%, -56px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -38px) scale(.7); }
+}
+.pista { color: #9eb5d4; font-size: 12px; line-height: 1.5; margin: 16px 0 0; }
+.mensaje-secreto { color: #e1ca96; font-size: 13px; margin: 8px 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .moneda { animation: mostrar-moneda .45s ease-out both; }
+  @keyframes mostrar-moneda {
+    0%, 75% { opacity: 1; transform: translate(-50%, -40px); }
+    100% { opacity: 0; transform: translate(-50%, -40px); }
+  }
+}

@@ -1,12 +1,25 @@
 <!-- Recibimos "contador" del padre y lo mostramos -->
     <section>
       <h2>Componente Saludo</h2>
-      <h3>Quieres molestar a titulo toca el boton de cambiar titulo mas de 30 veces , no le digas que fue yo</h3>
-      <p class="lectura"><span>Contador:</span> <strong>{{ contador }}</strong></p>
+      <p class="lectura">
+        <span>Contador:</span>
+        <span class="valor-contador">
+          <strong>{{ contador }}</strong>
+          @if (contador > 0) {
+            @for (valor of [contador]; track valor) {
+              <span class="moneda" aria-hidden="true">✦</span>
+            }
+          }
+        </span>
+      </p>
       
       <!-- Al hacer clic emitimos un evento al componente padre -->
       <div class="acciones">
         <button (click)="sumar()">Aumentar</button>
         <button class="secundario" (click) ="reset()">Reiniciar</button>
       </div>
+      <p class="pista">¿Quieres molestar a título? Toca el botón de cambiar título más de 30 veces. No le digas que fui yo.</p>
+      @if (contador >= 10) {
+        <p class="mensaje-secreto">Wow, ya vas más de 10 toques.</p>
+      }
     </section>
